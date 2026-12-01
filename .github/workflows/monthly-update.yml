@@ -2,7 +2,8 @@ name: Create Monthly Updates Issue
 
 on:
   schedule:
-    - cron: '0 0 1 * *' # Run at 00:00 UTC on the 1st of every month
+    - cron: '0 0 1 * *' # Run at 00:00 JST on the 1st of every month
+      timezone: 'Asia/Tokyo'
   workflow_dispatch:
 
 # 最小権限: checkout に contents の読み取り、issue 作成に issues の書き込みのみ付与する
@@ -22,9 +23,9 @@ jobs:
         id: date
         run: |
           # shellcheck disable=SC2086
-          echo "title-date=$(date +'%Y/%m')" >> $GITHUB_OUTPUT
+          echo "title-date=$(TZ='Asia/Tokyo' date +'%Y/%m')" >> $GITHUB_OUTPUT
           # shellcheck disable=SC2086
-          echo "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
+          echo "date=$(TZ='Asia/Tokyo' date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
 
       - name: Calculate next Pull-request number
         id: pr-number
