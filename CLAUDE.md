@@ -6,7 +6,7 @@ book000 (Tomachi) の GitHub プロフィールリポジトリ。ユーザー名
 
 - プロフィール `README.md` の管理
 - GitHub metrics SVG (`github-metrics.svg`) の毎時自動更新
-- monthly update issue の毎月自動作成 (book000 / tomacheese / jaoafa の Renovate PR 一覧の収集処理を含む)
+- monthly update issue の毎月自動作成
 
 `package.json` 等のパッケージ定義はなく、処理はすべて GitHub Actions 上の Bash + `gh` + `jq` で実行される。
 
@@ -49,20 +49,18 @@ gh workflow run monthly-update.yml  # monthly update issue 作成を手動実行
 - **ブランチ**: [Conventional Branch](https://conventional-branch.github.io) 短縮形。例: `feat/add-monthly-update`
 - **コード内コメント**: 日本語。**エラーメッセージ**: 英語。
 - **YAML**: インデントはスペース 2 個。
-- **Bash**: GitHub Actions の `run` で実行するため shebang 不要。`set -e` 等のエラーハンドリングを設定。GitHub Actions の変数は `${{ }}`、Bash 変数は `$変数名` で参照。
+- **Bash**: GitHub Actions の `run` で実行するため shebang 不要。`set -e` 等のエラーハンドリングを設定。GitHub Actions の式構文と区別し、Bash 変数は `$変数名` で参照。
 
 ## 変更時の注意 (リポジトリ固有)
 
 - `github-metrics.svg` は自動生成物。手動編集しない。
-- `monthly-update.yml` は `{{ date }}` / `{{ pr-number }}` / `{{ *-renovate-success-prs }}` / `{{ *-renovate-failure-prs }}` を置換する処理を持つ。ただし現状 `update-template.md` に実在するプレースホルダーは `{{ pr-number }}` のみで、他は置換処理はあるがテンプレートには含まれていない。プレースホルダーを追加/削除する場合は `monthly-update.yml` の該当処理と対で保ち、直接値を埋めない。
-- Renovate PR リストは book000 / tomacheese / jaoafa の 3 オーナー分を収集する。オーナーを追加/変更する場合は monthly-update.yml の該当ブロックとテンプレートのプレースホルダーを対で修正する。
-- monthly update issue では URL を `github.com` → `togithub.com` に置換している (通知抑制目的)。この置換を外さない。
+- `monthly-update.yml` が置換するのは `update-template.md` 内の `pr-number` プレースホルダーのみ。プレースホルダーを追加/削除する場合は `monthly-update.yml` の `Update template` ステップと対で保ち、直接値を埋めない。
 - `README.md` は MIT ライセンスで公開され、他ユーザーがプロフィール作成の参考にする前提。編集時はプロフィールページでの見え方を意識する。
 - Renovate が作成した PR には追加コミットしない。
 
 ## セキュリティ
 
-- GitHub Token をハードコードしない。`secrets.METRICS_TOKEN` または `${{ github.token }}` を使う。
+- GitHub Token をハードコードしない。`secrets.METRICS_TOKEN` または `github.token` を使う。
 - トークン/シークレットをログに出力しない。
 - 認証情報はリポジトリ Secrets で管理する。
 
